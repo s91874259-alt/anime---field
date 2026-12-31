@@ -1,1 +1,183 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIME FIELD</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+  }
+}
+</script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #101020;
+  font-family: Arial, sans-serif;
+}
+
+#game {
+  width: 100vw;
+  height: 100vh;
+}
+
+#title {
+  position: fixed;
+  top: 15px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  pointer-events: none;
+}
+
+#message {
+  position: fixed;
+  bottom: 18px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+<div id="game"></div>
+<div id="title">ANIME FIELD</div>
+<div id="message">Your 3D world is loading...</div>
+
+<script type="module">
+import * as THREE from "three";
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x17152e);
+scene.fog = new THREE.Fog(0x17152e, 12, 35);
+
+const camera = new THREE.PerspectiveCamera(
+  60, window.innerWidth / window.innerHeight, 0.1, 100
+);
+camera.position.set(0, 5, 10);
+camera.lookAt(0, 1, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById("game").appendChild(renderer.domElement);
+
+// Lighting
+scene.add(new THREE.HemisphereLight(0xb9caff, 0x302044, 2));
+
+const sun = new THREE.DirectionalLight(0xffffff, 3);
+sun.position.set(5, 10, 5);
+sun.castShadow = true;
+scene.add(sun);
+
+// Arena floor
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(9, 64),
+  new THREE.MeshStandardMaterial({
+    color: 0x37365c,
+    roughness: 0.8
+  })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Arena ring
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(6, 0.08, 12, 80),
+  new THREE.MeshStandardMaterial({
+    color: 0x9b5cff,
+    emissive: 0x421080
+  })
+);
+ring.rotation.x = Math.PI / 2;
+ring.position.y = 0.05;
+scene.add(ring);
+
+// Create a temporary 3D fighter
+function createFighter(x, color, hairColor) {
+  const fighter = new THREE.Group();
+
+  const bodyMaterial = new THREE.MeshStandardMaterial({
+    color,
+    roughness: 0.6
+  });
+
+  const skin = new THREE.MeshStandardMaterial({
+    color: 0xffc49a
+  });
+
+  const hair = new THREE.MeshStandardMaterial({
+    color: hairColor
+  });
+
+  function part(geometry, material, x, y, z) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    fighter.add(mesh);
+    return mesh;
+  }
+
+  part(new THREE.BoxGeometry(0.8, 1.1, 0.45),
+       bodyMaterial, 0, 1.5, 0);
+
+  part(new THREE.SphereGeometry(0.38, 24, 24),
+       skin, 0, 2.35, 0);
+
+  part(new THREE.SphereGeometry(0.4, 24, 16),
+       hair, 0, 2.58, -0.05);
+
+  part(new THREE.BoxGeometry(0.25, 0.8, 0.3),
+       bodyMaterial, -0.25, 0.55, 0);
+
+  part(new THREE.BoxGeometry(0.25, 0.8, 0.3),
+       bodyMaterial, 0.25, 0.55, 0);
+
+  part(new THREE.BoxGeometry(0.2, 0.8, 0.3),
+       skin, -0.55, 1.5, 0);
+
+  part(new THREE.BoxGeometry(0.2, 0.8, 0.3),
+       skin, 0.55, 1.5, 0);
+
+  fighter.position.x = x;
+  scene.add(fighter);
+  return fighter;
+}
+
+const fighter1 = createFighter(-2, 0x3978ff, 0x18204a);
+const fighter2 = createFighter(2, 0xff477d, 0x42142e);
+
+// Animation
+function animate(time) {
+  fighter1.position.y = Math.sin(time * 0.002) * 0.04;
+  fighter2.position.y = Math.sin(time * 0.002 + 1) * 0.04;
+  renderer.render(scene, camera);
+}
+
+renderer.setAnimationLoop(animate);
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
+
