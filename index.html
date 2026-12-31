@@ -3,70 +3,56 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANIME FIELD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b19;color:white;font-family:Arial,sans-serif}
+body{margin:0;background:#090e20;color:white;font-family:Arial}
 button,select{font:inherit}
 button{cursor:pointer}
-#menu{min-height:100vh;padding:18px;background:radial-gradient(circle at top,#25346b,#080b19 65%)}
-.logo{text-align:center;font-size:34px;font-weight:900;letter-spacing:3px;color:#7ceaff;text-shadow:0 0 18px #008cff}
-.subtitle{text-align:center;color:#c8d4ff;margin:8px 0 20px}
-.panel{max-width:900px;margin:12px auto;background:#121a35;border:1px solid #344b83;border-radius:18px;padding:16px;box-shadow:0 8px 30px #0007}
-h2{text-align:center;color:#8feaff;margin:8px}
-.settings{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.settings label{display:flex;flex-direction:column;gap:7px;color:#cbd8ff;font-size:13px}
-select{background:#202d54;color:white;border:1px solid #6076b5;border-radius:9px;padding:10px}
-.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.fighter{background:#202b50;border:2px solid transparent;border-radius:13px;padding:10px;text-align:center;cursor:pointer;transition:.2s}
-.fighter.selected{border-color:#54e6ff;background:#304675;box-shadow:0 0 16px #1caaff66}
-.avatar{height:105px;border-radius:10px;display:grid;place-items:center;font-size:55px;background:linear-gradient(145deg,#455c9c,#12182d)}
-.fighter h3{margin:8px 0 3px}
-.fighter small{color:#bdcaff}
-#selectedInfo{text-align:center;color:#b8d9ff;margin:12px}
-.start{display:block;margin:16px auto 4px;padding:14px 38px;border:0;border-radius:12px;color:#071322;background:linear-gradient(90deg,#5ce8ff,#a3ffda);font-weight:900;font-size:17px}
-#game{display:none;position:fixed;inset:0;background:#080b19;overflow:hidden}
-#gameCanvas{width:100%;height:100%;display:block}
-.hud{position:absolute;top:10px;left:0;width:100%;padding:10px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
-.playerHud{width:42%;max-width:380px;background:#101a35dd;border:1px solid #6e91d8;border-radius:12px;padding:8px}
-.playerHud.right{text-align:right}
-.name{font-weight:bold;margin-bottom:5px}
-.health{height:13px;background:#30364e;border-radius:20px;overflow:hidden}
-.health span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#35e58d,#caff70);transition:width .2s}
-#roundInfo{position:absolute;top:78px;left:50%;transform:translateX(-50%);background:#111a35dd;padding:8px 14px;border-radius:10px;font-weight:bold;white-space:nowrap}
-#message{position:absolute;top:36%;left:0;width:100%;text-align:center;font-size:clamp(28px,7vw,60px);font-weight:900;text-shadow:0 4px 18px #000;pointer-events:none}
-.controls{position:absolute;bottom:15px;left:0;width:100%;display:flex;justify-content:space-between;padding:0 15px;pointer-events:none}
-.controlGroup{display:flex;gap:9px;align-items:end;pointer-events:auto}
-.ctrl{width:58px;height:58px;border-radius:50%;border:1px solid #b5d9ff88;background:#172b56dd;color:white;font-size:20px;font-weight:bold;touch-action:none}
-.ctrl.attack{background:#6337aadd;border-color:#d6aaff}
-.ctrl.jump{background:#176b81dd}
-#exit{position:absolute;right:12px;top:112px;border:0;border-radius:8px;padding:8px 12px;background:#25365f;color:white}
-#result{display:none;position:absolute;inset:0;background:#050a19dd;align-items:center;justify-content:center;text-align:center;flex-direction:column}
-#result h1{font-size:clamp(30px,8vw,60px);color:#8feaff}
-#result button{padding:12px 25px;margin:7px;border:0;border-radius:10px;font-weight:bold}
-#again{background:#6cecff}
-#back{background:#293c69;color:white}
-.note{text-align:center;color:#91a5d9;font-size:12px;margin-top:12px}
-@media(max-width:600px){
- .roster{grid-template-columns:repeat(2,1fr)}
- .avatar{height:85px}
- .logo{font-size:28px}
- .ctrl{width:51px;height:51px;font-size:17px}
- .playerHud{width:43%}
-}
+#menu{min-height:100vh;padding:18px;background:radial-gradient(circle,#293d78,#090e20 75%)}
+.logo{text-align:center;font-size:35px;font-weight:900;color:#78eaff;padding:20px}
+.panel{max-width:750px;margin:auto;padding:18px;background:#131d3d;border:1px solid #526da9;border-radius:18px}
+h2{text-align:center;color:#8deaff}
+.settings{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:7px;color:#d5e2ff}
+select{padding:10px;border-radius:8px;background:#26375e;color:white;border:1px solid #718cce}
+.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fighter{background:#24345d;border:2px solid transparent;border-radius:12px;text-align:center;padding:10px;cursor:pointer}
+.fighter.selected{border-color:#67eaff;background:#36518b}
+.avatar{font-size:48px;padding:15px;background:linear-gradient(140deg,#526da9,#151d3b);border-radius:9px}
+.fighter h3{margin:8px 0 4px}
+.fighter small{color:#c2d3ff}
+#selectedInfo{text-align:center;margin:14px;color:#9eeaff}
+#start{display:block;margin:15px auto;padding:14px 35px;background:#66eaff;color:#071326;border:0;border-radius:12px;font-weight:bold;font-size:17px}
+#status{text-align:center;color:#ffb7a8;min-height:22px}
+#game{display:none;position:fixed;inset:0;background:#101a36}
+#world{display:block;width:100%;height:100%}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.healthbox{width:42%;padding:8px;background:#101a35dd;border:1px solid #719bd4;border-radius:10px}
+.health{height:13px;background:#444;border-radius:10px;overflow:hidden}
+.health span{display:block;height:100%;width:100%;background:#43e58b}
+#round{position:absolute;top:85px;left:50%;transform:translateX(-50%);background:#15264ddd;padding:8px 13px;border-radius:8px}
+#msg{position:absolute;top:40%;width:100%;text-align:center;font-size:42px;font-weight:bold;text-shadow:0 3px 12px black}
+.controls{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:space-between;padding:0 12px}
+.group{display:flex;gap:8px}
+.ctrl{width:54px;height:54px;border-radius:50%;border:1px solid #9edfff;background:#1c396cdd;color:white;font-weight:bold;font-size:20px;touch-action:none}
+.attack{background:#6739a8dd}
+#exit{position:absolute;right:12px;top:125px;padding:8px 13px;background:#293e70;color:white;border:0;border-radius:8px}
+#result{display:none;position:absolute;inset:0;background:#050918dd;align-items:center;justify-content:center;flex-direction:column}
+#result h1{font-size:40px;color:#83eaff;text-align:center}
+#result button{padding:12px 22px;margin:6px;border:0;border-radius:9px}
+@media(max-width:560px){.roster{grid-template-columns:repeat(2,1fr)}.logo{font-size:28px}.ctrl{width:49px;height:49px}}
 </style>
 </head>
 <body>
 
 <div id="menu">
  <div class="logo">⚡ ANIME FIELD ⚡</div>
- <div class="subtitle" id="subtitle">Enter the world of anime warriors</div>
-
  <div class="panel">
-  <h2 id="setupTitle">GAME SETTINGS</h2>
+  <h2 id="heading">GAME SETTINGS</h2>
   <div class="settings">
-   <label><span id="langLabel">Language</span>
+   <label>Language
     <select id="language">
      <option value="en">English</option>
      <option value="hi">हिन्दी</option>
@@ -75,13 +61,13 @@ select{background:#202d54;color:white;border:1px solid #6076b5;border-radius:9px
      <option value="bn">বাংলা</option>
     </select>
    </label>
-   <label><span id="modeLabel">Game Mode</span>
+   <label>Game mode
     <select id="mode">
      <option value="cpu">Player vs Computer</option>
      <option value="two">Two Players</option>
     </select>
    </label>
-   <label><span id="difficultyLabel">Difficulty</span>
+   <label>Difficulty
     <select id="difficulty">
      <option value="easy">Easy</option>
      <option value="medium" selected>Medium</option>
@@ -89,49 +75,35 @@ select{background:#202d54;color:white;border:1px solid #6076b5;border-radius:9px
     </select>
    </label>
   </div>
-  <h2 id="chooseTitle">CHOOSE YOUR FIGHTER</h2>
-  <div class="roster" id="roster">
-   <div class="fighter selected" data-id="kai">
-    <div class="avatar">⚡</div><h3>KAI</h3><small>Lightning Warrior</small>
-   </div>
-   <div class="fighter" data-id="luna">
-    <div class="avatar">🌙</div><h3>LUNA</h3><small>Moon Guardian</small>
-   </div>
-   <div class="fighter" data-id="ryu">
-    <div class="avatar">🔥</div><h3>RYU</h3><small>Flame Hero</small>
-   </div>
-   <div class="fighter" data-id="mira">
-    <div class="avatar">❄️</div><h3>MIRA</h3><small>Ice Mage</small>
-   </div>
+  <h2>CHOOSE YOUR FIGHTER</h2>
+  <div class="roster">
+   <div class="fighter selected" data-id="kai"><div class="avatar">⚡</div><h3>KAI</h3><small>Lightning Warrior</small></div>
+   <div class="fighter" data-id="luna"><div class="avatar">🌙</div><h3>LUNA</h3><small>Moon Guardian</small></div>
+   <div class="fighter" data-id="ryu"><div class="avatar">🔥</div><h3>RYU</h3><small>Flame Hero</small></div>
+   <div class="fighter" data-id="mira"><div class="avatar">❄️</div><h3>MIRA</h3><small>Ice Mage</small></div>
   </div>
-  <div id="selectedInfo">Selected fighter: KAI</div>
-  <button class="start" id="start">START GAME ▶</button>
-  <div class="note" id="note">Choose a fighter, language, mode and difficulty.</div>
+  <div id="selectedInfo">Selected: KAI</div>
+  <button id="start">START GAME ▶</button>
+  <div id="status">Choose your fighter and start playing.</div>
  </div>
 </div>
 
 <div id="game">
- <canvas id="gameCanvas"></canvas>
+ <canvas id="world"></canvas>
  <div class="hud">
-  <div class="playerHud">
-   <div class="name" id="p1name">KAI</div>
-   <div class="health"><span id="hp1"></span></div>
-  </div>
-  <div class="playerHud right">
-   <div class="name" id="p2name">LUNA</div>
-   <div class="health"><span id="hp2"></span></div>
-  </div>
+  <div class="healthbox"><b id="name1">KAI</b><div class="health"><span id="hp1"></span></div></div>
+  <div class="healthbox" style="text-align:right"><b id="name2">LUNA</b><div class="health"><span id="hp2"></span></div></div>
  </div>
- <div id="roundInfo">ROUND 1</div>
- <div id="message"></div>
+ <div id="round">ROUND 1</div>
+ <div id="msg"></div>
  <button id="exit">EXIT</button>
  <div class="controls">
-  <div class="controlGroup">
+  <div class="group">
    <button class="ctrl" data-key="left">◀</button>
    <button class="ctrl" data-key="right">▶</button>
-   <button class="ctrl jump" data-key="jump">↑</button>
+   <button class="ctrl" data-key="jump">↑</button>
   </div>
-  <div class="controlGroup">
+  <div class="group">
    <button class="ctrl attack" data-key="attack">✦</button>
    <button class="ctrl attack" data-key="special">⚡</button>
   </div>
@@ -143,36 +115,31 @@ select{background:#202d54;color:white;border:1px solid #6076b5;border-radius:9px
  </div>
 </div>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
+<script>
 const $=id=>document.getElementById(id);
-const words={
- en:{subtitle:"Enter the world of anime warriors",settings:"GAME SETTINGS",language:"Language",mode:"Game Mode",difficulty:"Difficulty",choose:"CHOOSE YOUR FIGHTER",start:"START GAME ▶",note:"Choose a fighter, language, mode and difficulty.",cpu:"Player vs Computer",two:"Two Players",easy:"Easy",medium:"Medium",hard:"Hard",selected:"Selected fighter: ",round:"ROUND",winner:"WINS!",draw:"DRAW!",again:"PLAY AGAIN",back:"MAIN MENU",attack:"Attack",special:"Special"},
- hi:{subtitle:"एनीमे योद्धाओं की दुनिया में आपका स्वागत है",settings:"गेम सेटिंग्स",language:"भाषा",mode:"गेम मोड",difficulty:"कठिनाई",choose:"अपना योद्धा चुनें",start:"गेम शुरू करें ▶",note:"योद्धा, भाषा, मोड और कठिनाई चुनें।",cpu:"कंप्यूटर के साथ खेलें",two:"दो खिलाड़ी",easy:"आसान",medium:"मध्यम",hard:"कठिन",selected:"चुना गया योद्धा: ",round:"राउंड",winner:"जीत गया!",draw:"बराबरी!",again:"फिर खेलें",back:"मुख्य मेन्यू",attack:"हमला",special:"विशेष शक्ति"},
- pa:{subtitle:"ਐਨੀਮੇ ਯੋਧਿਆਂ ਦੀ ਦੁਨੀਆ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ",settings:"ਗੇਮ ਸੈਟਿੰਗਾਂ",language:"ਭਾਸ਼ਾ",mode:"ਗੇਮ ਮੋਡ",difficulty:"ਮੁਸ਼ਕਲ",choose:"ਆਪਣਾ ਯੋਧਾ ਚੁਣੋ",start:"ਗੇਮ ਸ਼ੁਰੂ ਕਰੋ ▶",note:"ਯੋਧਾ, ਭਾਸ਼ਾ, ਮੋਡ ਅਤੇ ਮੁਸ਼ਕਲ ਚੁਣੋ।",cpu:"ਕੰਪਿਊਟਰ ਨਾਲ ਖੇਡੋ",two:"ਦੋ ਖਿਡਾਰੀ",easy:"ਆਸਾਨ",medium:"ਦਰਮਿਆਨਾ",hard:"ਔਖਾ",selected:"ਚੁਣਿਆ ਯੋਧਾ: ",round:"ਰਾਊਂਡ",winner:"ਜਿੱਤ ਗਿਆ!",draw:"ਬਰਾਬਰੀ!",again:"ਦੁਬਾਰਾ ਖੇਡੋ",back:"ਮੁੱਖ ਮੀਨੂ",attack:"ਹਮਲਾ",special:"ਖਾਸ ਸ਼ਕਤੀ"},
- ta:{subtitle:"அனிமே போர்வீரர்களின் உலகத்திற்கு வரவேற்கிறோம்",settings:"விளையாட்டு அமைப்புகள்",language:"மொழி",mode:"விளையாட்டு முறை",difficulty:"சிரமம்",choose:"உங்கள் வீரரைத் தேர்ந்தெடுக்கவும்",start:"விளையாட்டைத் தொடங்கு ▶",note:"வீரர், மொழி, முறை மற்றும் சிரமத்தைத் தேர்ந்தெடுக்கவும்.",cpu:"கணினிக்கு எதிராக",two:"இரண்டு வீரர்கள்",easy:"எளிது",medium:"நடுத்தரம்",hard:"கடினம்",selected:"தேர்ந்தெடுத்த வீரர்: ",round:"சுற்று",winner:"வெற்றி!",draw:"சமன்!",again:"மீண்டும் விளையாடு",back:"முதன்மை மெனு",attack:"தாக்கு",special:"சிறப்பு சக்தி"},
- bn:{subtitle:"অ্যানিমে যোদ্ধাদের জগতে স্বাগতম",settings:"গেম সেটিংস",language:"ভাষা",mode:"গেম মোড",difficulty:"কঠিনতা",choose:"আপনার যোদ্ধা বেছে নিন",start:"খেলা শুরু করুন ▶",note:"যোদ্ধা, ভাষা, মোড এবং কঠিনতা বেছে নিন।",cpu:"কম্পিউটারের বিরুদ্ধে",two:"দুই খেলোয়াড়",easy:"সহজ",medium:"মাঝারি",hard:"কঠিন",selected:"নির্বাচিত যোদ্ধা: ",round:"রাউন্ড",winner:"জিতেছে!",draw:"ড্র!",again:"আবার খেলুন",back:"প্রধান মেনু",attack:"আক্রমণ",special:"বিশেষ শক্তি"}
+const characters={
+ kai:{name:"KAI",hair:0x17223f,suit:0x174a91,skin:0xe9b58e,energy:0x38dfff},
+ luna:{name:"LUNA",hair:0x30204f,suit:0x713d9a,skin:0xf0c5a8,energy:0xd39aff},
+ ryu:{name:"RYU",hair:0xa43a1d,suit:0x8e2920,skin:0xe9b18a,energy:0xff7130},
+ mira:{name:"MIRA",hair:0x9ac8ed,suit:0x236c9b,skin:0xf0c5a8,energy:0x7ceaff}
 };
-let lang="en",selected="kai",mode="cpu",difficulty="medium";
-const fighters={
- kai:{name:"KAI",title:"Lightning Warrior",hair:0x14213f,suit:0x173b87,skin:0xf0b98f,energy:0x39dfff,accent:0x70eaff},
- luna:{name:"LUNA",title:"Moon Guardian",hair:0x241a46,suit:0x713b9b,skin:0xf1c5a9,energy:0xd6a0ff,accent:0xe8caff},
- ryu:{name:"RYU",title:"Flame Hero",hair:0x9c321c,suit:0x8d2920,skin:0xe9ad7f,energy:0xff792f,accent:0xffb05a},
- mira:{name:"MIRA",title:"Ice Mage",hair:0x9ac9ed,suit:0x246b91,skin:0xf2c6ad,energy:0x7deaff,accent:0xb5f5ff}
+const translations={
+ en:["GAME SETTINGS","CHOOSE YOUR FIGHTER","START GAME ▶","Selected: ","ROUND","WINS!","PLAY AGAIN","MAIN MENU"],
+ hi:["गेम सेटिंग्स","अपना योद्धा चुनें","गेम शुरू करें ▶","चुना गया: ","राउंड","जीत गया!","फिर खेलें","मुख्य मेन्यू"],
+ pa:["ਗੇਮ ਸੈਟਿੰਗਾਂ","ਆਪਣਾ ਯੋਧਾ ਚੁਣੋ","ਗੇਮ ਸ਼ੁਰੂ ਕਰੋ ▶","ਚੁਣਿਆ ਗਿਆ: ","ਰਾਊਂਡ","ਜਿੱਤ ਗਿਆ!","ਦੁਬਾਰਾ ਖੇਡੋ","ਮੁੱਖ ਮੀਨੂ"],
+ ta:["விளையாட்டு அமைப்புகள்","வீரரைத் தேர்ந்தெடுக்கவும்","விளையாட்டைத் தொடங்கு ▶","தேர்வு: ","சுற்று","வெற்றி!","மீண்டும் விளையாடு","முதன்மை மெனு"],
+ bn:["গেম সেটিংস","যোদ্ধা বেছে নিন","খেলা শুরু করুন ▶","নির্বাচিত: ","রাউন্ড","জিতেছে!","আবার খেলুন","প্রধান মেনু"]
 };
+let language="en",selected="kai",mode="cpu",difficulty="medium";
 function translate(){
- const t=words[lang];
- $("subtitle").textContent=t.subtitle;$("setupTitle").textContent=t.settings;
- $("langLabel").textContent=t.language;$("modeLabel").textContent=t.mode;
- $("difficultyLabel").textContent=t.difficulty;$("chooseTitle").textContent=t.choose;
- $("start").textContent=t.start;$("note").textContent=t.note;
- $("mode").options[0].textContent=t.cpu;$("mode").options[1].textContent=t.two;
- ["easy","medium","hard"].forEach((v,i)=>$("difficulty").options[i].textContent=t[v]);
- $("selectedInfo").textContent=t.selected+fighters[selected].name;
- $("again").textContent=t.again;$("back").textContent=t.back;
+ const t=translations[language];
+ $("heading").textContent=t[0];
+ document.querySelector(".panel h2:nth-of-type(2)").textContent=t[1];
+ $("start").textContent=t[2];
+ $("selectedInfo").textContent=t[3]+characters[selected].name;
+ $("again").textContent=t[6];$("back").textContent=t[7];
 }
-$("language").onchange=e=>{lang=e.target.value;translate()};
+$("language").onchange=e=>{language=e.target.value;translate()};
 $("mode").onchange=e=>mode=e.target.value;
 $("difficulty").onchange=e=>difficulty=e.target.value;
 document.querySelectorAll(".fighter").forEach(el=>el.onclick=()=>{
@@ -181,200 +148,216 @@ document.querySelectorAll(".fighter").forEach(el=>el.onclick=()=>{
 });
 translate();
 
-let scene,camera,renderer,clock,players=[],arena,animId,gameOver=false;
+let THREE,scene,camera,renderer,clock,players=[],frame=0,over=false;
 const keys={};
-let lastFrame=0;
-function mat(color,rough=.65){return new THREE.MeshStandardMaterial({color,roughness:rough})}
-function sphere(parent,x,y,z,sx,sy,sz,material){
- const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,16),material);
+function material(c,emissive=false){
+ return new THREE.MeshStandardMaterial({color:c,emissive:emissive?c:0x000000,roughness:.65});
+}
+function sphere(parent,x,y,z,sx,sy,sz,mat){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,20,16),mat);
  m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
 }
-function box(parent,x,y,z,sx,sy,sz,material){
- const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);
- m.position.set(x,y,z);parent.add(m);return m;
+function cube(parent,x,y,z,sx,sy,sz,mat){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);
+ m.position.set(x,y,z);m.scale.set(1,1,1);parent.add(m);return m;
 }
-function makeFighter(id,x,flip){
- const data=fighters[id],root=new THREE.Group();
- root.position.set(x,0,0);root.scale.x=flip?-1:1;
- const skin=mat(data.skin),hair=mat(data.hair),suit=mat(data.suit),dark=mat(0x11182c),white=mat(0xffffff),eye=mat(0x172b65),glow=new THREE.MeshStandardMaterial({color:data.energy,emissive:data.energy,emissiveIntensity:1.2});
- const body=new THREE.Group();root.add(body);
+function createFighter(id,x,flip){
+ const c=characters[id],root=new THREE.Group(),body=new THREE.Group();
+ root.position.x=x;root.scale.x=flip?-1:1;root.add(body);scene.add(root);
+ const skin=material(c.skin),hair=material(c.hair),suit=material(c.suit),dark=material(0x11172c),white=material(0xffffff),eyes=material(0x234b9a),glow=material(c.energy,true);
  sphere(body,0,1.45,0,.36,.48,.23,suit);
  sphere(body,0,2.12,0,.29,.34,.27,skin);
- // Hair cap and spiky locks
- sphere(body,0,2.34,-.015,.32,.24,.30,hair);
+ sphere(body,0,2.34,0,.32,.24,.30,hair);
  for(let i=0;i<7;i++){
-  const a=(i/7)*Math.PI*2;
-  const spike=new THREE.Mesh(new THREE.ConeGeometry(.105,.38,8),hair);
-  spike.position.set(Math.cos(a)*.22,2.49,Math.sin(a)*.19);
-  spike.rotation.z=-Math.cos(a)*.65;spike.rotation.x=Math.sin(a)*.6;body.add(spike);
+  let a=i/7*Math.PI*2;
+  let spike=new THREE.Mesh(new THREE.ConeGeometry(.11,.38,8),hair);
+  spike.position.set(Math.cos(a)*.22,2.48,Math.sin(a)*.19);
+  spike.rotation.z=-Math.cos(a)*.6;body.add(spike);
  }
- // Ears
- sphere(body,-.30,2.12,0,.07,.11,.07,skin);sphere(body,.30,2.12,0,.07,.11,.07,skin);
- // Eyes, brows, nose, smile on front of face
- for(const ex of [-.12,.12]){
-  box(body,ex,2.16,.252,.105,.055,.025,dark);
-  sphere(body,ex,2.09,.266,.052,.065,.025,white);
-  sphere(body,ex,2.09,.289,.024,.044,.015,eye);
-  sphere(body,ex,2.09,.302,.010,.019,.009,white);
-  box(body,ex,2.25,.26,.11,.035,.025,hair);
+ sphere(body,-.3,2.12,0,.07,.11,.07,skin);
+ sphere(body,.3,2.12,0,.07,.11,.07,skin);
+ for(let x of [-.12,.12]){
+  cube(body,x,2.25,.26,.12,.035,.025,dark);
+  sphere(body,x,2.09,.27,.055,.07,.025,white);
+  sphere(body,x,2.09,.29,.026,.045,.015,eyes);
+  sphere(body,x,2.10,.305,.011,.018,.01,white);
  }
- sphere(body,0,2.045,.29,.035,.045,.035,skin);
- // Curved friendly smile
- const smilePoints=[];
+ sphere(body,0,2.035,.29,.035,.045,.035,skin);
+ const points=[];
  for(let i=0;i<=12;i++){
-  const xx=-.075+i*.0125;
-  smilePoints.push(new THREE.Vector3(xx,1.985+.035*(1-(xx/.075)**2),.285));
+  let x=-.075+i*.0125;
+  points.push(new THREE.Vector3(x,1.985+.035*(1-(x/.075)**2),.285));
  }
- const smile=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePoints),16,.009,6,false),dark);body.add(smile);
- // Arms
- const leftArm=sphere(body,-.43,1.55,0,.14,.38,.14,skin);
- const rightArm=sphere(body,.43,1.55,0,.14,.38,.14,skin);
- sphere(body,-.43,1.25,.04,.15,.14,.15,skin);sphere(body,.43,1.25,.04,.15,.14,.15,skin);
- // Legs and boots
- const leg1=box(body,-.17,.68,0,.22,.65,.25,suit);
- const leg2=box(body,.17,.68,0,.22,.65,.25,suit);
- box(body,-.17,.28,.10,.25,.18,.36,dark);box(body,.17,.28,.10,.25,.18,.36,dark);
- // Belt and energy emblem
- box(body,0,1.13,.02,.42,.09,.27,glow);
+ body.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),16,.009,6,false),dark));
+ sphere(body,-.43,1.55,0,.14,.38,.14,skin);
+ sphere(body,.43,1.55,0,.14,.38,.14,skin);
+ cube(body,-.17,.68,0,.22,.65,.25,suit);
+ cube(body,.17,.68,0,.22,.65,.25,suit);
+ cube(body,-.17,.28,.1,.25,.18,.36,dark);
+ cube(body,.17,.28,.1,.25,.18,.36,dark);
+ cube(body,0,1.13,.02,.42,.09,.27,glow);
  sphere(body,0,1.48,.235,.075,.075,.035,glow);
- // Shoulder guards
- sphere(body,-.39,1.78,0,.19,.15,.19,glow);
- sphere(body,.39,1.78,0,.19,.15,.19,glow);
- const aura=new THREE.Mesh(new THREE.TorusGeometry(.55,.025,8,40),glow);
+ const aura=new THREE.Mesh(new THREE.TorusGeometry(.55,.025,8,36),glow);
  aura.rotation.x=Math.PI/2;aura.position.y=.08;root.add(aura);
- scene.add(root);
- return {id,root,body,hp:100,velocity:0,jump:0,attackTime:0,specialTime:0,hitFlash:0,flip,
-  leftArm,rightArm,leg1,leg2,ai:flip&&mode==="cpu"};
+ return {id,root,body,hp:100,jump:0,attackAt:0,specialAt:0,ai:flip&&mode==="cpu"};
 }
-function makeArena(){
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,18),mat(0x18254a));
+function arena(){
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,18),material(0x18254a));
  floor.rotation.x=-Math.PI/2;floor.position.y=-.12;scene.add(floor);
- const grid=new THREE.GridHelper(24,24,0x3276aa,0x26385f);grid.position.y=-.105;scene.add(grid);
- const back=new THREE.Mesh(new THREE.PlaneGeometry(24,9),new THREE.MeshStandardMaterial({color:0x101936,roughness:1}));
+ const grid=new THREE.GridHelper(24,24,0x3276aa,0x26385f);
+ grid.position.y=-.1;scene.add(grid);
+ const back=new THREE.Mesh(new THREE.PlaneGeometry(24,9),material(0x101936));
  back.position.set(0,4,-5);scene.add(back);
  for(let i=0;i<9;i++){
-  const h=1.5+(i%3)*.7;
-  const tower=box(scene,-10+i*2.5,h/2,-4,.9,h,1,mat(i%2?0x243d75:0x342b69));
-  const light=sphere(scene,-10+i*2.5,h+.15,-3.9,.09,.09,.09,new THREE.MeshStandardMaterial({color:0x65dfff,emissive:0x1b9fff}));
+  let h=1.5+(i%3)*.7;
+  cube(scene,-10+i*2.5,h/2,-4,.9,h,1,material(i%2?0x243d75:0x342b69));
  }
 }
-function init3D(){
- const canvas=$("gameCanvas");
- scene=new THREE.Scene();scene.background=new THREE.Color(0x101b3a);
- scene.fog=new THREE.Fog(0x101b3a,13,29);
- camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
- camera.position.set(0,5.2,11.5);camera.lookAt(0,1.1,0);
- renderer=new THREE.WebGLRenderer({canvas,antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
- renderer.shadowMap.enabled=true;
- scene.add(new THREE.HemisphereLight(0xa7d9ff,0x1b183a,2));
- const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(-4,9,7);scene.add(sun);
- const rim=new THREE.PointLight(0x28aaff,35,20);rim.position.set(0,4,-3);scene.add(rim);
- makeArena();
- const opponent=mode==="cpu"?"luna":(selected==="luna"?"kai":"luna");
- players=[makeFighter(selected,-2.2,false),makeFighter(opponent,2.2,true)];
- players[1].ai=mode==="cpu";
- $("p1name").textContent=fighters[players[0].id].name;
- $("p2name").textContent=fighters[players[1].id].name;
- $("hp1").style.width="100%";$("hp2").style.width="100%";
- gameOver=false;$("message").textContent="";
- clock=new THREE.Clock();animate();
-}
-function attack(p,kind){
- if(gameOver)return;
- const now=performance.now();
- if(kind==="special"){
-  if(now-p.specialTime<1800)return;p.specialTime=now;
- }else{
-  if(now-p.attackTime<550)return;p.attackTime=now;
+async function startGame(){
+ $("start").disabled=true;$("start").textContent="LOADING...";
+ $("status").textContent="Loading 3D game...";
+ try{
+  if(!THREE){
+   const lib=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+   THREE=lib;
+  }
+  $("menu").style.display="none";$("game").style.display="block";
+  setupGame();
+ }catch(err){
+  console.error(err);
+  $("status").textContent="3D engine could not load. Check your internet connection and try again.";
+  $("menu").style.display="block";$("game").style.display="none";
+ }finally{
+  $("start").disabled=false;$("start").textContent=translations[language][2];
  }
- const enemy=players.find(x=>x!==p);
- const distance=Math.abs(p.root.position.x-enemy.root.position.x);
- if(distance<2.25){
-  const power=kind==="special"? (difficulty==="hard"?18:25):12;
-  enemy.hp=Math.max(0,enemy.hp-power);
-  enemy.hitFlash=12;
+}
+$("start").onclick=startGame;
+
+function setupGame(){
+ try{
+  if(renderer){renderer.dispose();renderer=null}
+  const canvas=$("world");
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x101b3a);
+  scene.fog=new THREE.Fog(0x101b3a,14,30);
+  camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+  camera.position.set(0,5,12);camera.lookAt(0,1,0);
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth,innerHeight);
+  scene.add(new THREE.HemisphereLight(0xa7d9ff,0x1b183a,2));
+  const sun=new THREE.DirectionalLight(0xffffff,2);
+  sun.position.set(-4,9,7);scene.add(sun);
+  arena();
+  let enemy=selected==="luna"?"kai":"luna";
+  players=[createFighter(selected,-2.2,false),createFighter(enemy,2.2,true)];
+  $("name1").textContent=characters[selected].name;
+  $("name2").textContent=characters[enemy].name;
+  $("hp1").style.width="100%";$("hp2").style.width="100%";
+  $("result").style.display="none";$("msg").textContent="";
+  over=false;clock=new THREE.Clock();animate();
+ }catch(err){
+  console.error(err);
+  $("game").style.display="none";$("menu").style.display="block";
+  $("status").textContent="Could not create the 3D game. Please try Chrome with WebGL enabled.";
+ }
+}
+function burst(x,color){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(.2,12,10),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:2,transparent:true,opacity:1}));
+ m.position.set(x,1.5,.2);scene.add(m);
+ let size=1;
+ function grow(){
+  size+=.15;m.scale.setScalar(size);m.material.opacity-=.06;
+  if(m.material.opacity<=0){scene.remove(m);m.geometry.dispose();m.material.dispose();return}
+  requestAnimationFrame(grow);
+ }grow();
+}
+function attack(p,special){
+ if(over)return;
+ let now=performance.now();
+ if(special){if(now-p.specialAt<1600)return;p.specialAt=now}
+ else{if(now-p.attackAt<450)return;p.attackAt=now}
+ let enemy=players.find(x=>x!==p);
+ if(Math.abs(enemy.root.position.x-p.root.position.x)<2.3){
+  enemy.hp=Math.max(0,enemy.hp-(special?24:12));
   enemy.root.position.x+=p.root.position.x<enemy.root.position.x?.35:-.35;
-  if(kind==="special")makeBurst(enemy.root.position.x,1.5,fighters[p.id].energy);
-  updateHealth();
-  if(enemy.hp<=0)finish(p);
- }else if(kind==="special"){
-  makeBurst(p.root.position.x+(p.flip?-1:1)*1.4,1.5,fighters[p.id].energy);
- }
-}
-function makeBurst(x,y,color){
- const m=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:2,transparent:true,opacity:.9}));
- m.position.set(x,y,.2);scene.add(m);
- let scale=1;const start=performance.now();
- const tick=()=>{scale+=.13;m.scale.setScalar(scale);m.material.opacity-=.045;
- if(m.material.opacity<=0){scene.remove(m);m.geometry.dispose();m.material.dispose()}else requestAnimationFrame(tick)};
- tick();
-}
-function updateHealth(){
- $("hp1").style.width=players[0].hp+"%";$("hp2").style.width=players[1].hp+"%";
-}
-function finish(winner){
- gameOver=true;
- const t=words[lang];$("winner").textContent=fighters[winner.id].name+" "+t.winner;
- $("result").style.display="flex";
+  if(special)burst(enemy.root.position.x,characters[p.id].energy);
+  $("hp1").style.width=players[0].hp+"%";
+  $("hp2").style.width=players[1].hp+"%";
+  if(enemy.hp<=0){
+   over=true;$("winner").textContent=characters[p.id].name+" "+translations[language][5];
+   $("result").style.display="flex";
+  }
+ }else if(special)burst(p.root.position.x+(p.root.position.x<enemy.root.position.x?1:-1),characters[p.id].energy);
 }
 function animate(){
- if(gameOver)return;
- animId=requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.04);
- const p1=players[0],p2=players[1];
+ if(over)return;
+ frame=requestAnimationFrame(animate);
+ let dt=Math.min(clock.getDelta(),.04);
  players.forEach((p,i)=>{
+  let other=players[1-i];
   if(p.ai){
-   const dx=p1.root.position.x-p.root.position.x;
-   if(Math.abs(dx)>1.45)p.root.position.x+=Math.sign(dx)*dt*(difficulty==="easy"?1.5:difficulty==="medium"?2.1:2.7);
-   if(Math.abs(dx)<2.1&&Math.random()<dt*(difficulty==="easy"?.5:difficulty==="medium"?1:1.7))attack(p,Math.random()<.28?"special":"attack");
-   if(Math.random()<dt*.5&&p.jump===0)p.jump=4.3;
+   let dx=other.root.position.x-p.root.position.x;
+   if(Math.abs(dx)>1.4)p.root.position.x+=Math.sign(dx)*dt*(difficulty==="easy"?1.4:difficulty==="medium"?2:2.5);
+   if(Math.abs(dx)<2.2&&Math.random()<dt*(difficulty==="hard"?1.5:.7))attack(p,Math.random()<.25);
+   if(Math.random()<dt*.4&&p.jump===0)p.jump=4.5;
   }else{
-   const left=i===0?"ArrowLeft":"KeyA",right=i===0?"ArrowRight":"KeyD";
-   const jump=i===0?"ArrowUp":"KeyW";
-   if(keys[left]|| (i===0&&keys.left))p.root.position.x-=dt*3.6;
-   if(keys[right]||(i===0&&keys.right))p.root.position.x+=dt*3.6;
-   if((keys[jump]||(i===0&&keys.jump))&&p.jump===0)p.jump=4.7;
+   if(i===0){
+    if(keys.left)p.root.position.x-=dt*3.5;
+    if(keys.right)p.root.position.x+=dt*3.5;
+    if(keys.jump&&p.jump===0)p.jump=4.5;
+   }else{
+    if(keys.KeyA)p.root.position.x-=dt*3.5;
+    if(keys.KeyD)p.root.position.x+=dt*3.5;
+    if(keys.KeyW&&p.jump===0)p.jump=4.5;
+   }
   }
-  if(p.jump>0){p.root.position.y+=p.jump*dt;p.jump-=10*dt;if(p.root.position.y<0){p.root.position.y=0;p.jump=0}}
-  p.root.position.x=THREE.MathUtils.clamp(p.root.position.x,-5.2,5.2);
-  p.root.rotation.y=p.root.position.x<(i===0?p2.root.position.x:p1.root.position.x)?Math.PI:0;
-  const t=performance.now()*.006;
-  p.body.position.y=Math.sin(t+i)*.025;
-  p.leftArm.rotation.z=Math.sin(t+i)*.08;
-  p.rightArm.rotation.z=-Math.sin(t+i)*.08;
-  if(p.hitFlash>0){p.root.scale.setScalar(1.04);p.hitFlash--}else p.root.scale.set(1,1,1);
+  if(p.jump>0){
+   p.root.position.y+=p.jump*dt;p.jump-=10*dt;
+   if(p.root.position.y<0){p.root.position.y=0;p.jump=0}
+  }
+  p.root.position.x=THREE.MathUtils.clamp(p.root.position.x,-5,5);
+  p.root.rotation.y=p.root.position.x<other.root.position.x?0:Math.PI;
+  p.body.position.y=Math.sin(performance.now()*.006+i)*.025;
  });
- camera.position.x+=(p1.root.position.x+p2.root.position.x)/2*.12-camera.position.x;
- camera.lookAt(camera.position.x*.35,1.1,0);
  renderer.render(scene,camera);
 }
-function setKey(k,on){keys[k]=on}
 document.addEventListener("keydown",e=>{
- if(["ArrowLeft","ArrowRight","ArrowUp","Space"].includes(e.code))e.preventDefault();
- setKey(e.code,true);
- if(e.repeat)return;
- if(e.code==="Space")attack(players[0],"attack");
- if(e.code==="KeyF")attack(players[0],"special");
- if(mode==="two"){
-  if(e.code==="KeyJ")attack(players[1],"attack");
-  if(e.code==="KeyK")attack(players[1],"special");
-  if(e.code==="KeyW"&&players[1].jump===0)players[1].jump=4.7;
+ keys[e.code]=true;
+ if(e.code==="Space"&&!e.repeat&&players[0])attack(players[0],false);
+ if(e.code==="KeyF"&&!e.repeat&&players[0])attack(players[0],true);
+ if(mode==="two"&&players[1]){
+  if(e.code==="KeyJ"&&!e.repeat)attack(players[1],false);
+  if(e.code==="KeyK"&&!e.repeat)attack(players[1],true);
  }
 });
-document.addEventListener("keyup",e=>setKey(e.code,false));
+document.addEventListener("keyup",e=>keys[e.code]=false);
 document.querySelectorAll(".ctrl").forEach(btn=>{
  const k=btn.dataset.key;
- const down=e=>{
+ btn.addEventListener("pointerdown",e=>{
   e.preventDefault();keys[k]=true;
-  if(k==="attack")attack(players[0],"attack");
-  if(k==="special")attack(players[0],"special");
- };
- const up=e=>{e.preventDefault();keys[k]=false};
- btn.addEventListener("pointerdown",down);
- btn.addEventListener("pointerup",up);
- btn.addEventListener("pointercancel",up);
- btn.addEventListener("pointerleave",up);
+  if(players[0]&&k==="attack")attack(players[0],false);
+  if(players[0]&&k==="special")attack(players[0],true);
+ });
+ const stop=e=>{e.preventDefault();keys[k]=false};
+ btn.addEventListener("pointerup",stop);
+ btn.addEventListener("pointercancel",stop);
+ btn.addEventListener("pointerleave",stop);
 });
-$("start").onclick=()=>{
- $("menu").style.display="none";$("game").style.display=
+function menu(){
+ over=true;cancelAnimationFrame(frame);
+ if(renderer){renderer.dispose();renderer=null}
+ $("game").style.display="none";$("menu").style.display="block";
+}
+$("exit").onclick=menu;
+$("back").onclick=menu;
+$("again").onclick=setupGame;
+window.addEventListener("resize",()=>{
+ if(renderer&&camera){
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+ }
+});
+</script>
+</body>
+</html>
